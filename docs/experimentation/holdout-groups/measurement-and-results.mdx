@@ -115,13 +115,18 @@ Every SDK that evaluates a target flag must be at or above the version below. Bu
 
 | SDK | Minimum version | What an older version does |
 | --- | --- | --- |
-| [Go server](/sdk/server-side/go) | 1.9.0 | 1.8.0 does not hold the user out. It returns the normal variation and the normal reason. |
-| [Node.js server](/sdk/server-side/node-js) | 0.4.8 | 0.4.7 does the same as the Go server SDK 1.8.0. |
+| [Go server](/sdk/server-side/go) with local evaluation | 1.9.0 | 1.8.0 does not hold the user out. It returns the normal variation and the normal reason. |
+| [Node.js server](/sdk/server-side/node-js) with local evaluation | 0.4.8 | 0.4.7 does the same as the Go server SDK 1.8.0. |
 | [JavaScript](/sdk/client-side/javascript), [React](/sdk/client-side/react), [React Native](/sdk/client-side/react-native) | No minimum was found. The current release holds the user out and reports `HOLDOUT`. | Older releases were not checked. |
 | [Android](/sdk/client-side/android) | 2.1.0 | Older releases were not checked. |
 | [iOS](/sdk/client-side/ios) | 2.3.0 | Up to 2.2.1, the evaluations of a held-out user stop updating for **every** flag while the group holds users out. |
 | [Flutter](/sdk/client-side/flutter) | 2.2.0 | 2.1.0 is built on the iOS SDK 2.2.0 and fails like it on iOS devices. Older releases were not checked. |
 | OpenFeature providers | Not determined. A provider needs a release that is built on an SDK at or above its minimum. | Not determined. |
+
+The minimum versions of the Go and Node.js server SDKs apply to **local evaluation**, in which the SDK evaluates the flag itself. With **remote evaluation**, which is the default of both SDKs, Bucketeer evaluates the flag on the server and holds the user out there:
+
+- The Go server SDK 1.8.0 and the Node.js server SDK 0.4.7 return the variation the server chose, and report the reason `HOLDOUT` in their events. Older releases were not checked.
+- The evaluation details of the Go server SDK return the reason `HOLDOUT` from 1.9.0. In 1.8.0 they return `DEFAULT` for a held-out user.
 
 :::caution Client SDKs
 

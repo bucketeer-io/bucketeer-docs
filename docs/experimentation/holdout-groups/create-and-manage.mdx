@@ -87,6 +87,7 @@ Rules for target flags:
 
 - A flag you add is held out from the next evaluation of each held-out user. It counts toward the measured effect only from that moment.
 - A flag you remove gets its normal evaluation from the next evaluation of each held-out user. The rest of the period no longer shows the effect of holding that flag out.
+- The next evaluation is not the next call of the SDK in your application. See [When a change reaches a user](#when-a-change-reaches-a-user).
 
 :::
 
@@ -115,6 +116,16 @@ The group changes status in two ways:
 | **Delete** | Waiting | Deletes the group. This cannot be undone. |
 
 Only one group of an environment can be **Running** or in **Analysis** at a time. Stop that group before you start another one.
+
+### When a change reaches a user
+
+Starting and stopping a group, and adding and removing a target flag, change the evaluations that Bucketeer makes from then on. An application gets the change when its SDK next gets data from the server. Until then, the SDK returns what it had before.
+
+- **Client SDKs** keep the evaluations of the user and update them at their polling interval, or when the application asks for an update.
+- **Server SDKs with local evaluation** keep the flags and the holdout group and update them at their cache polling interval.
+- **Server SDKs with remote evaluation** ask the server on every evaluation.
+
+The intervals are settings of each SDK ([SDKs](/sdk)). Take them into account when you stop a group or remove a flag to release the held-out users quickly.
 
 ### Analysis period
 
