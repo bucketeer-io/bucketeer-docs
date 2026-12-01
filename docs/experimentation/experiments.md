@@ -51,7 +51,7 @@ The Bucketeer team recommends running experiments for at least two weeks to coll
 :::
 
 :::info Experiments on a flag in a holdout group
-If the flag is a target flag of a [holdout group](/experimentation/holdout-groups), the experiment counts only the users outside the holdout. See [Effects on other features](/experimentation/holdout-groups/effects-on-other-features#experiments).
+If the flag is a target flag of a [holdout group](/experimentation/holdout-groups), the experiment counts only the users outside the holdout, as long as the SDK reports the reason `HOLDOUT`. The Android, iOS and Flutter SDKs report another reason, so the users they hold out are still counted in the experiment, under the holdout variation. See [Effects on other features](/experimentation/holdout-groups/effects-on-other-features#experiments).
 :::
 
 ## Primary and secondary goals

@@ -118,7 +118,7 @@ Only one group of an environment can be **Running** or in **Analysis** at a time
 
 ### Analysis period
 
-The analysis period is the last part of the time the group holds users out. From its start until the group stops, no target flag can be added, so every target flag is held out for the whole of that time. A group with goals gets a second result that covers the analysis period alone ([Measurement and results](/experimentation/holdout-groups/measurement-and-results#the-two-results)).
+The analysis period is the last part of the time the group holds users out. From its start until the group stops, no target flag can be added, so no flag joins the group late in that time. A flag can still be removed. The rest of the period then no longer shows the effect of holding that flag out. A group with goals gets a second result that covers the analysis period alone ([Measurement and results](/experimentation/holdout-groups/measurement-and-results#the-two-results)).
 
 The analysis period must start after the start of the group and before its stop. Schedule it in the form, or start it with **Start analysis**.
 
