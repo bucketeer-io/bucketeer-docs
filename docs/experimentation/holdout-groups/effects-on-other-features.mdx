@@ -1,0 +1,66 @@
+---
+title: Effects on other features
+slug: /experimentation/holdout-groups/effects-on-other-features
+description: What a holdout group changes for feature flags, user segments, experiments, goals and the debugger.
+tags: ['holdout', 'feature-flags', 'segments', 'experiments', 'debugger']
+---
+
+import CenteredImg from '@site/src/components/centered-img/CenteredImg';
+
+A holdout group changes how its target flags, its user segment and the experiments on its target flags behave. The dashboard says so on each of them and names the group.
+
+## Feature flags
+
+The holdout is evaluated before everything else on a target flag. A held-out user gets the holdout variation whatever the prerequisites, the targeting and the default strategy of the flag say, and also while the flag is off.
+
+- **Turning a target flag off does not reach the held-out users.** They keep getting the holdout variation. To change that, an Organization Admin has to remove the flag from the group or stop the group. The confirmation of the switch says so and names the group.
+- **Auto operations, triggers and progressive rollouts** change the flag for all other users only. A rollout that reaches 100% does not release the held-out users.
+- **A target flag cannot be archived** while its group is **Waiting**, **Running** or in **Analysis**. Remove it from the group first.
+- **The holdout variation of a target flag cannot be deleted.** The **Variations** tab marks it as **Holdout variation**. Its name and value can still be changed.
+- The page of a target flag shows **This flag is subject to a holdout** with a link to the group. For a group that is **Waiting**, it says from when.
+
+:::warning Incident response
+
+If you turn a target flag off during an incident, the held-out users are not affected by the switch. Make sure that the people on call know that releasing them needs an Organization Admin.
+
+:::
+
+## User segments
+
+A segment that a group holds out is locked while the group is **Running** or in **Analysis**:
+
+- It cannot be edited or deleted, and no users can be uploaded to it.
+- Its users can still be downloaded.
+- The segment page names the group that locks it.
+
+A group that is **Waiting** does not lock its segment. See [By user segment](/experimentation/holdout-groups/create-and-manage#by-user-segment).
+
+## Experiments
+
+An [experiment](/feature-flags/testing-with-flags/experiments) on a target flag counts only the users outside the holdout:
+
+- The users the group holds out are not counted in the experiment, and neither are their goal events.
+- The experiment has fewer users than it would have without the holdout. Plan its duration with that in mind.
+- The experiment list marks such an experiment with **Holdout**, and its page links to the group.
+
+:::caution
+
+The exclusion relies on the reason `HOLDOUT`. The Android, iOS and Flutter SDKs report another reason, so the held-out users of those SDKs are counted in the experiment, under the holdout variation. See [What the measurement covers](/experimentation/holdout-groups/measurement-and-results#what-the-measurement-covers).
+
+:::
+
+## Goals
+
+A [goal](/feature-flags/testing-with-flags/goals) that a holdout group measures is in use from the start of the group, also after the group has stopped. The **Goals** page shows the groups that measure a goal, each with a link.
+
+## Debugger
+
+The [debugger](/feature-flags/debugger) shows the reason **Holdout** with a link to the group when a user is held out of a flag. The flag then returned its holdout variation without applying its targeting.
+
+<CenteredImg
+  imgURL="img/experimentation/holdout-groups/debugger-holdout-reason.png"
+  alt="Debugger results in which one user has the reason Holdout with a link to the holdout group"
+  wSize="650px"
+/>
+
+Use it to confirm why a user does not get a variation you rolled out.

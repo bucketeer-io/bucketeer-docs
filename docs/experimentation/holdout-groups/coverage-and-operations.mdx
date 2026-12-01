@@ -1,0 +1,116 @@
+---
+title: Coverage and operations
+slug: /experimentation/holdout-groups/coverage-and-operations
+description: Find the flags a holdout group does not cover with the coverage report, and resolve a scheduled status change that failed.
+tags: ['holdout', 'experiments', 'operations']
+---
+
+import CenteredImg from '@site/src/components/centered-img/CenteredImg';
+
+Two things can make a holdout group measure less than you expect: a new flag that is not a target flag, and a scheduled status change that fails. The dashboard shows both.
+
+## Coverage report
+
+The **Coverage report** tab of a group lists the flags that were created during the period of the group and are not its target flags.
+
+Every flag listed there reaches the held-out users too. They get what the flag rolls out like everyone else, so the difference between them and the other users shrinks, and the result of the group understates the cumulative effect.
+
+<CenteredImg
+  imgURL="img/experimentation/holdout-groups/holdout-group-coverage-report.png"
+  alt="Coverage report tab listing open and dismissed entries with their actions"
+  wSize="650px"
+/>
+
+### What an entry shows
+
+- The flag, when it was created, and its maintainer.
+- **Enabled now** or **Disabled now**.
+- Whether the flag was a target flag of this group before, and until when.
+- Whether the flag is a target flag of another holdout group. Such a flag cannot be added to this group.
+- For a dismissed entry: the note, the account that dismissed it, and the time.
+
+### What you can do with an entry
+
+| Action | What it does | Available |
+| --- | --- | --- |
+| **Add to group** | Opens the **Add Target Flags** dialog with the flag selected, where you choose the holdout variation. | While the group is **Waiting** or **Running** |
+| **Dismiss** | Leaves the flag out of the group on purpose. A note that says why is required, with at most 1,000 characters. The entry stays in the report. | Until the group is archived |
+| **Edit note** | Replaces the note of a dismissed entry, and records your account and the current time. | Until the group is archived |
+| **Restore** | Undoes the dismissal. The entry becomes open again and its note is deleted. The audit log keeps the note. | Until the group is archived |
+
+The tab shows the **Open** entries first. Use the filter to see the **Dismissed** entries or **All** of them.
+
+:::info Flags that are not listed
+
+- A flag that was created before the period and enabled for the first time during it.
+- An archived flag.
+
+Review those flags yourself when you plan the group.
+
+:::
+
+:::tip
+
+Check the coverage report regularly while the group is **Running**. During the analysis period and after the stop, no target flag can be added, and an entry can only be dismissed with a note.
+
+:::
+
+## When a scheduled status change fails
+
+A scheduled start, start of the analysis period, or stop can fail. Bucketeer keeps the last failure on the group and tries again automatically.
+
+The failure is shown in two places:
+
+- On the page of the group, as a notice above the tabs.
+- In the list of groups, as a label under the status: **Start failed**, **Analysis start failed**, **Stop failed**, or **Never started**.
+
+<CenteredImg
+  imgURL="img/experimentation/holdout-groups/holdout-group-scheduled-start-failed.png"
+  alt="Notice on a waiting holdout group saying that the scheduled start failed, when, why, and what to do"
+  wSize="650px"
+/>
+
+<CenteredImg
+  imgURL="img/experimentation/holdout-groups/holdout-group-list-start-failed.png"
+  alt="Start failed label under the Waiting status in the list of holdout groups"
+  wSize="320px"
+/>
+
+The notice says which change failed, **When** (once, or how many times, with the first and the last time), **Why**, and **What you can do**. It goes away when the change succeeds, or when you change the time it is scheduled for.
+
+### A failed start
+
+| Why | What you can do |
+| --- | --- |
+| The user segment of the group does not exist. | The segment of a group cannot be changed. Delete the group and create a new one with another segment, or with a percentage. |
+| The users of the segment were still being uploaded. | Wait until the upload has finished. If the upload failed, upload the users of the segment again. |
+| The user segment includes more than 100,000 users. | Remove users from the segment until it is within the limit. Or delete the group and create one that holds users out by percentage. |
+| Another holdout group of the environment was running or in its analysis period. | Stop the other group. Or move the period of this group, in **Edit**, to after the other group stops. |
+| The period overlaps the period of another holdout group of the environment. | Change the period of this group in **Edit**, or stop or delete the other group. |
+| The attempt did not finish in time. | The next attempt may succeed. If it keeps failing, start the group with **Start**. |
+| An internal error. | Start the group with **Start**. If that fails too, the message says why. |
+
+:::warning A start that keeps failing
+
+If the start has not succeeded by the scheduled stop, the group is stopped without having held any user out. The group then shows **Never started** and cannot be started again. Resolve the cause, then create a new group for a new period.
+
+:::
+
+### A failed start of the analysis period
+
+Start the analysis period with **Start analysis**. To keep the group running without an analysis period for now, move or remove the start of the analysis period in **Edit**.
+
+### A failed stop
+
+The group keeps holding users out until it stops. Stop it with **Stop**. To keep it running instead, move the stop to a later time in **Edit**.
+
+If the group did not start before its scheduled stop and stopping it failed, delete the group, or give it a new period in **Edit**.
+
+## Self-hosted installations
+
+This section is for the operator of a self-hosted Bucketeer.
+
+- **Showing the pages.** The dashboard shows the holdout groups, their navigation entry and their pages, only when `env.holdoutGroupsEnabled` of the `web` Helm chart is `true`. The default is `false`.
+- **Scheduled status changes.** The batch job `HoldoutGroupStatusUpdater` makes them (`holdout-group-status-updater` in `cronjob.jobs` of the `batch` Helm chart). Its default schedule is every 30 minutes, so a group starts or stops up to 30 minutes after its scheduled time. A failed change is tried again on the next run.
+- **Results.** The batch job `ExperimentCalculator` calculates them (`experiment-calculator` in `cronjob.jobs` of the `batch` Helm chart). Its default schedule is every 30 minutes.
+- **Internal errors.** For a failure with the reason "An internal error", the details are only in the log of the Bucketeer server.

@@ -50,6 +50,10 @@ After you select your goals, they appear in a list. The first goal is marked wit
 The Bucketeer team recommends running experiments for at least two weeks to collect sufficient data and increase the experiment's reliability.
 :::
 
+:::info Experiments on a flag in a holdout group
+If the flag is a target flag of a [holdout group](/experimentation/holdout-groups), the experiment counts only the users outside the holdout. See [Effects on other features](/experimentation/holdout-groups/effects-on-other-features#experiments).
+:::
+
 ## Primary and secondary goals
 
 When an experiment has more than one goal, exactly one of them drives the decision:

@@ -215,6 +215,21 @@ const sidebars = {
       ],
     },
     {
+      type: 'category',
+      label: 'Holdout groups',
+      className: 'sidebar-holdout-groups',
+      link: {
+        type: 'doc',
+        id: 'experimentation/holdout-groups/index',
+      },
+      items: [
+        'experimentation/holdout-groups/create-and-manage',
+        'experimentation/holdout-groups/measurement-and-results',
+        'experimentation/holdout-groups/coverage-and-operations',
+        'experimentation/holdout-groups/effects-on-other-features',
+      ],
+    },
+    {
       type: 'html',
       value: "<span class='sidebar-title'>Organization Settings</span>",
       defaultStyle: true,
