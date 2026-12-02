@@ -133,3 +133,7 @@ To delete a segment:
 :::warning In use segments
 You cannot delete a segment with an `In use` status. If you try to delete it, the Bucketeer will show all feature flags currently using the segment. Before deleting, you must remove it from all feature flags.
 :::
+
+:::info Segments held out by a holdout group
+While a [holdout group](/experimentation/holdout-groups) that holds out a segment is running or in its analysis period, the segment cannot be edited or deleted, and no users can be uploaded to it. See [Effects on other features](/experimentation/holdout-groups/effects-on-other-features#user-segments).
+:::

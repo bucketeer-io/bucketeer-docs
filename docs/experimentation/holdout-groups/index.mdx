@@ -1,0 +1,62 @@
+---
+title: Holdout groups
+slug: /experimentation/holdout-groups
+description: A holdout group keeps a share of users on the behavior before your changes across many feature flags, so that you can measure the cumulative effect of what you release.
+tags: ['holdout', 'experiments', 'measurement']
+---
+
+import CenteredImg from '@site/src/components/centered-img/CenteredImg';
+
+A holdout group holds a share of users back from new features across many feature flags at once, for a long period. Comparing those users with the others shows the cumulative effect of everything you released in that period, which one experiment per flag cannot show.
+
+<CenteredImg
+  imgURL="img/experimentation/holdout-groups/holdout-group-list.png"
+  alt="Holdout Groups page listing groups with their status, assignment, size, target flags, goals and period"
+  wSize="650px"
+/>
+
+## How it works
+
+- A holdout group belongs to one environment and holds out the users you choose, by percentage or by user segment.
+- You add **target flags** to the group. For each target flag you choose a **holdout variation**.
+- While the group is running, a held-out user gets the holdout variation of every target flag, whatever the targeting of the flag says and also while the flag is off. The SDK returns the reason `HOLDOUT` for that evaluation, provided it is at or above its [minimum version](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
+- All other users, and all flags that are not target flags, are evaluated as usual.
+
+## When to use a holdout group
+
+- You want the combined, long-term effect of the features released in a quarter or a half-year on a KPI.
+- You want to check that the wins of single experiments add up when the features run together.
+- You need a fixed list of users to stay on the old behavior, for example the users of a regulated market.
+
+To compare the variations of one flag, use an [experiment](/feature-flags/testing-with-flags/experiments) instead.
+
+## Who is held out
+
+| | By percentage (hash) | By user segment |
+| --- | --- | --- |
+| Users | A random share of all users, chosen by a hash of the user ID | The users included in a [user segment](/feature-flags/segments) |
+| Size | More than 0% and at most 50% | At most 100,000 users |
+| Compared with | A comparison range of the same size | All other users who evaluate a target flag |
+| Result | Can be read like an experiment result | Observational |
+
+:::info
+
+The assignment is chosen when the group is created and **cannot be changed** afterwards.
+
+:::
+
+:::caution Before you start
+
+- Creating and changing a holdout group needs the **Organization Admin** or **Organization Owner** role. Other members can view groups.
+- One group holds users out at a time in an environment.
+- Every SDK that evaluates a target flag must be at or above its [minimum version](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
+- Turning a target flag off does not reach the held-out users. See [Effects on other features](/experimentation/holdout-groups/effects-on-other-features#feature-flags).
+
+:::
+
+## In this section
+
+- [Create and manage](/experimentation/holdout-groups/create-and-manage): create a group, add target flags, and run it from start to archive.
+- [Measurement and results](/experimentation/holdout-groups/measurement-and-results): goals, the two results of a group, groups without goals, and the minimum SDK versions.
+- [Coverage and operations](/experimentation/holdout-groups/coverage-and-operations): the coverage report, scheduled status changes that fail, and settings for self-hosted installations.
+- [Effects on other features](/experimentation/holdout-groups/effects-on-other-features): what a holdout group changes for feature flags, user segments, experiments, goals and the debugger.

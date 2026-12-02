@@ -225,6 +225,93 @@ objectVariation(user: User, featureId: string, defaultValue: BKTValue): Promise<
 </TabItem>
 </Tabs>
 
+### Getting evaluation details
+
+The following methods will return the **evaluation details** for a specific feature flag. If the SDK cannot get the evaluation, or cannot convert the variation value to the requested type, it returns the default value, and the variable `reason` value will be `CLIENT`.
+
+This is useful if you use another A/B Test solution with Bucketeer and need to know the variation name, reason, and other information.
+
+#### Interfaces
+
+<Tabs>
+<TabItem value="js" label="JavaScript">
+
+```js showLineNumbers
+stringVariationDetails(user: User, featureId: string, defaultValue: string): Promise<BKTEvaluationDetails<string>>;
+
+booleanVariationDetails(user: User, featureId: string, defaultValue: boolean): Promise<BKTEvaluationDetails<boolean>>;
+
+numberVariationDetails(user: User, featureId: string, defaultValue: number): Promise<BKTEvaluationDetails<number>>;
+
+objectVariationDetails(user: User, featureId: string, defaultValue: BKTValue): Promise<BKTEvaluationDetails<BKTValue>>;
+```
+
+</TabItem>
+</Tabs>
+
+#### Object
+
+<Tabs>
+<TabItem value="js" label="JavaScript">
+
+```js showLineNumbers
+export interface BKTEvaluationDetails<T extends BKTValue> {
+  readonly featureId: string;       // The ID of the feature flag.
+  readonly featureVersion: number;  // The version of the feature flag.
+  readonly userId: string;          // The ID of the user being evaluated.
+  readonly variationId: string;     // The ID of the assigned variation.
+  readonly variationName: string;   // The name of the assigned variation.
+  readonly variationValue: T;       // The value of the assigned variation.
+  readonly reason:
+    | 'TARGET'        // Evaluated using individual targeting.
+    | 'RULE'          // Evaluated using a custom rule.
+    | 'DEFAULT'       // Evaluated using the default strategy.
+    | 'CLIENT'        // The SDK could not get the evaluation; the default value was returned.
+    | 'OFF_VARIATION' // Evaluated using the off variation.
+    | 'PREREQUISITE'  // Evaluated using a prerequisite.
+    | 'HOLDOUT';      // The user is held out by a holdout group, which is evaluated before the flag's own targeting.
+}
+```
+
+</TabItem>
+</Tabs>
+
+:::info Holdout reason
+
+`HOLDOUT` is part of the reason type from `v0.4.8`. See [Holdout groups](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
+
+:::
+
+:::note
+
+If the user ID or the feature flag ID is missing, the SDK returns the default value, and the `reason` is `DEFAULT`.
+
+:::
+
+#### Usage
+
+<Tabs>
+<TabItem value="js" label="JavaScript">
+
+```js showLineNumbers
+const details = await client.booleanVariationDetails(
+  {
+    id: 'USER_ID',
+    data: {}, // The user attributes are optional
+  },
+  'YOUR_FEATURE_FLAG_ID',
+  false
+);
+if (details.variationValue) {
+  // The Application code to show the new feature
+} else {
+  // The code to run when the feature is off
+}
+```
+
+</TabItem>
+</Tabs>
+
 ### Reporting custom events
 
 This method lets you save user actions in your application as events. You can connect these events to metrics in the experiments or in the kill switch (auto operation) on the console UI.

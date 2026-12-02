@@ -215,7 +215,7 @@ JSONVariation(ctx context.Context, user *user.User, featureID string, dst interf
 
 ### Getting evaluation details
 
-The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, the variable `reason` value will be `CLIENT`, which means the default value was returned.
+The following methods will return the **evaluation details** for a specific feature flag. If the SDK cannot evaluate the feature flag, it returns the default value, and the variable `reason` value will be one of the `ERROR_` reasons of the [object](#object) below, which says why.
 
 This is useful if you use another A/B Test solution with Bucketeer and need to know the variation name, reason, and other information.
 
@@ -291,17 +291,36 @@ type EvaluationValue interface {
 type EvaluationReason string
 
 const (
+    // Successful evaluations
     EvaluationReasonTarget       EvaluationReason = "TARGET"        // Evaluated using individual targeting.
     EvaluationReasonRule         EvaluationReason = "RULE"          // Evaluated using a custom rule.
     EvaluationReasonDefault      EvaluationReason = "DEFAULT"       // Evaluated using the default strategy.
-    EvaluationReasonClient       EvaluationReason = "CLIENT"        // The flag is missing in the cache; the default value was returned.
     EvaluationReasonOffVariation EvaluationReason = "OFF_VARIATION" // Evaluated using the off variation.
     EvaluationReasonPrerequisite EvaluationReason = "PREREQUISITE"  // Evaluated using a prerequisite.
+    EvaluationReasonHoldout      EvaluationReason = "HOLDOUT"       // The user is held out by a holdout group, which is evaluated before the flag's own targeting.
+
+    // Error evaluations: the default value was returned
+    EvaluationReasonErrorNoEvaluations             EvaluationReason = "ERROR_NO_EVALUATIONS"                // No evaluations were performed.
+    EvaluationReasonErrorFlagNotFound              EvaluationReason = "ERROR_FLAG_NOT_FOUND"                // The specified feature flag was not found.
+    EvaluationReasonErrorWrongType                 EvaluationReason = "ERROR_WRONG_TYPE"                    // The variation type does not match the expected type.
+    EvaluationReasonErrorUserIDNotSpecified        EvaluationReason = "ERROR_USER_ID_NOT_SPECIFIED"         // The user ID was not specified.
+    EvaluationReasonErrorFeatureFlagIDNotSpecified EvaluationReason = "ERROR_FEATURE_FLAG_ID_NOT_SPECIFIED" // The feature flag ID was not specified.
+    EvaluationReasonErrorException                 EvaluationReason = "ERROR_EXCEPTION"                     // An unexpected error occurred during evaluation.
+    EvaluationReasonErrorCacheNotFound             EvaluationReason = "ERROR_CACHE_NOT_FOUND"               // The cache is not ready after SDK initialization.
+
+    // Deprecated: Use the reasons with the ERROR prefix instead.
+    EvaluationReasonClient EvaluationReason = "CLIENT"
 )
 ```
 
 </TabItem>
 </Tabs>
+
+:::info Holdout reason
+
+The SDK returns `HOLDOUT` from `v1.9.0`. See [Holdout groups](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
+
+:::
 
 #### Usage
 
