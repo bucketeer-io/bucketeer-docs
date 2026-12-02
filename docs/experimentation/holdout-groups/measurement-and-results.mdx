@@ -119,10 +119,11 @@ Every SDK that evaluates a target flag must be at or above the version below. Bu
 | [Go server](/sdk/server-side/go) with local evaluation | 1.9.0 | 1.8.0 does not hold the user out. It returns the normal variation and the normal reason. |
 | [Node.js server](/sdk/server-side/node-js) with local evaluation | 0.4.8 | 0.4.7 does the same as the Go server SDK 1.8.0. |
 | [JavaScript](/sdk/client-side/javascript), [React](/sdk/client-side/react), [React Native](/sdk/client-side/react-native) | No minimum was found. The current release holds the user out and reports `HOLDOUT`. | Older releases were not checked. |
-| [Android](/sdk/client-side/android) | 2.4.0 | 2.1.0 to 2.3.1 hold the user out but report the reason `DEFAULT`. Older releases were not checked. |
-| [iOS](/sdk/client-side/ios) | 2.4.0 | 2.3.0 to 2.3.2 hold the user out but report the reason `ERROR_EXCEPTION`. Up to 2.2.1, the evaluations of a held-out user stop updating for **every** flag while the group holds users out. |
-| [Flutter](/sdk/client-side/flutter) | 2.3.0 | 2.2.0 to 2.2.2 hold the user out but report the reason `DEFAULT` on Android devices and `ERROR_EXCEPTION` on iOS devices. 2.1.0 to 2.1.2 are built on the iOS SDK 2.2.0 or 2.2.1 and fail like it on iOS devices. |
-| OpenFeature providers | Not determined. A provider needs a release that is built on an SDK at or above its minimum. | Not determined. |
+| [Android](/sdk/client-side/android) | 2.4.0 | Reports the reason `DEFAULT` instead of `HOLDOUT`. |
+| [iOS](/sdk/client-side/ios) | 2.4.0 | Reports the reason `ERROR_EXCEPTION` instead of `HOLDOUT`. A much older version also breaks other flags (see the caution below). |
+| [Flutter](/sdk/client-side/flutter) | 2.3.0 | Reports the reason of the Android or iOS SDK it is built on: `DEFAULT` on Android devices, `ERROR_EXCEPTION` on iOS devices. A much older version also breaks other flags on iOS devices (see the caution below). |
+
+For an OpenFeature provider, the minimum applies to the Bucketeer SDK that the provider is built on.
 
 The minimum versions of the Go and Node.js server SDKs apply to **local evaluation**, in which the SDK evaluates the flag itself. With **remote evaluation**, which is the default of both SDKs, Bucketeer evaluates the flag on the server and holds the user out there:
 
@@ -134,6 +135,7 @@ The minimum versions of the Go and Node.js server SDKs apply to **local evaluati
 For a client SDK, the minimum applies to every app build that is still in use, because an installed app cannot be upgraded from the server. Check the versions in use before you start a group:
 
 - An app build with an Android, iOS or Flutter SDK below its minimum version keeps reporting another reason. The result is not valid while such a build evaluates a target flag.
-- An iOS SDK up to 2.2.1 is the one case where a holdout group breaks flags that are not its targets.
+- With the iOS SDK 2.2.1 or older, and with the Flutter SDK 2.1.2 or older on iOS devices, the evaluations of a held-out user stop updating for **every** flag while the group holds users out. This is the one case where a holdout group breaks flags that are not its targets.
+- The Android SDK versions before 2.1.0 were not checked.
 
 :::
