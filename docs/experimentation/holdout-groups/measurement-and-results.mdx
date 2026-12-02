@@ -105,7 +105,7 @@ An Android, iOS or Flutter SDK below its [minimum version](#minimum-sdk-versions
 
 Where an Android, iOS or Flutter SDK of the last row evaluates a target flag, its held-out users are missing from the held-out users of the result:
 
-- **By percentage (hash)**: it shows as a traffic allocation mismatch on the result.
+- **By percentage (hash)**: it shows as a traffic allocation mismatch on the result, but only when enough users are missing for the difference to be significant. A small number of such users changes the result without a warning.
 - **By user segment**: nothing on the result shows it. Those users are counted among the other users.
 
 The result is valid when every SDK that evaluates a target flag is at or above its [minimum version](#minimum-sdk-versions).
