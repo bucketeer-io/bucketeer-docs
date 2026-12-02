@@ -101,14 +101,14 @@ An Android, iOS or Flutter SDK below its [minimum version](#minimum-sdk-versions
 | Go server, Node.js server | Yes | Yes | Valid |
 | JavaScript, React, React Native | Yes | Yes | Valid |
 | Android from 2.4.0, iOS from 2.4.0, Flutter from 2.3.0 | Yes | Yes | Valid |
-| Android 2.1.0 to 2.3.1, iOS 2.3.0 to 2.3.2, Flutter 2.2.0 to 2.2.2 | Yes | No | Not valid |
+| Any older version of the Android, iOS or Flutter SDK | Depends on the version | No | Not valid |
 
-Where an Android, iOS or Flutter SDK of the last row evaluates a target flag, its held-out users are missing from the held-out users of the result:
+Where an older version of the Android, iOS or Flutter SDK evaluates a target flag, its held-out users are missing from the held-out users of the result:
 
 - **By percentage (hash)**: it shows as a traffic allocation mismatch on the result, but only when enough users are missing for the difference to be significant. A small number of such users changes the result without a warning.
 - **By user segment**: nothing on the result shows it. Those users are counted among the other users.
 
-The result is valid when every SDK that evaluates a target flag is at or above its [minimum version](#minimum-sdk-versions).
+The result is valid when every SDK that evaluates a target flag is at or above its [minimum version](#minimum-sdk-versions). That section also says what each older version does.
 
 ## Minimum SDK versions
 
