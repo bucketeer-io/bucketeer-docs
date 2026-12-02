@@ -11,7 +11,7 @@ Bucketeer measures a holdout group on the [goals](/feature-flags/testing-with-fl
 
 :::warning Check the SDKs first
 
-A user counts as held out only when the SDK reports the reason `HOLDOUT`. The Android, iOS and Flutter SDKs hold the user out but report another reason. Where one of them evaluates a target flag, the result is not valid. See [What the measurement covers](#what-the-measurement-covers).
+A user counts as held out only when the SDK reports the reason `HOLDOUT`. An SDK below its minimum version does not report it, and where such an SDK evaluates a target flag, the result is not valid. For the Android, iOS and Flutter SDKs, check every app build that is still in use. See [Minimum SDK versions](#minimum-sdk-versions).
 
 :::
 
@@ -68,7 +68,7 @@ A result uses the charts and tables of an experiment result ([Analyzing experime
 
 For a group that holds users out by percentage, the held-out range and the comparison range have the same size, so each is expected to have 50% of the counted users. **Advanced diagnostics** shows the check and the observed and expected users.
 
-When the numbers differ significantly, the result shows **Traffic allocation mismatch detected — results may be invalid**. A known cause is a target flag that is evaluated by the Android, iOS or Flutter SDK.
+When the numbers differ significantly, the result shows **Traffic allocation mismatch detected — results may be invalid**. A known cause is a target flag that is evaluated by an Android, iOS or Flutter SDK below its [minimum version](#minimum-sdk-versions).
 
 For a group that holds out a user segment, there is no expected split, and the check is not performed.
 
@@ -90,7 +90,7 @@ Goals can still be added until the group stops. Bucketeer then measures the grou
 
 :::info
 
-The Android, iOS and Flutter SDKs return another reason, so their held-out users cannot be found this way.
+An Android, iOS or Flutter SDK below its [minimum version](#minimum-sdk-versions) returns another reason, so its held-out users cannot be found this way.
 
 :::
 
@@ -100,14 +100,15 @@ The Android, iOS and Flutter SDKs return another reason, so their held-out users
 | --- | --- | --- | --- |
 | Go server, Node.js server | Yes | Yes | Valid |
 | JavaScript, React, React Native | Yes | Yes | Valid |
-| Android, iOS, Flutter | Yes | No | Not valid |
+| Android from 2.4.0, iOS from 2.4.0, Flutter from 2.3.0 | Yes | Yes | Valid |
+| Android 2.1.0 to 2.3.1, iOS 2.3.0 to 2.3.2, Flutter 2.2.0 to 2.2.2 | Yes | No | Not valid |
 
-Where the Android, iOS or Flutter SDK evaluates a target flag, its held-out users are missing from the held-out users of the result:
+Where an Android, iOS or Flutter SDK of the last row evaluates a target flag, its held-out users are missing from the held-out users of the result:
 
 - **By percentage (hash)**: it shows as a traffic allocation mismatch on the result.
 - **By user segment**: nothing on the result shows it. Those users are counted among the other users.
 
-Today, use the measurement where the target flags are evaluated by the server SDKs or by the JavaScript SDK. Holding users out works with every SDK at or above its minimum version.
+The result is valid when every SDK that evaluates a target flag is at or above its [minimum version](#minimum-sdk-versions).
 
 ## Minimum SDK versions
 
@@ -118,9 +119,9 @@ Every SDK that evaluates a target flag must be at or above the version below. Bu
 | [Go server](/sdk/server-side/go) with local evaluation | 1.9.0 | 1.8.0 does not hold the user out. It returns the normal variation and the normal reason. |
 | [Node.js server](/sdk/server-side/node-js) with local evaluation | 0.4.8 | 0.4.7 does the same as the Go server SDK 1.8.0. |
 | [JavaScript](/sdk/client-side/javascript), [React](/sdk/client-side/react), [React Native](/sdk/client-side/react-native) | No minimum was found. The current release holds the user out and reports `HOLDOUT`. | Older releases were not checked. |
-| [Android](/sdk/client-side/android) | 2.1.0 | Older releases were not checked. |
-| [iOS](/sdk/client-side/ios) | 2.3.0 | Up to 2.2.1, the evaluations of a held-out user stop updating for **every** flag while the group holds users out. |
-| [Flutter](/sdk/client-side/flutter) | 2.2.0 | 2.1.0 is built on the iOS SDK 2.2.0 and fails like it on iOS devices. Older releases were not checked. |
+| [Android](/sdk/client-side/android) | 2.4.0 | 2.1.0 to 2.3.1 hold the user out but report the reason `DEFAULT`. Older releases were not checked. |
+| [iOS](/sdk/client-side/ios) | 2.4.0 | 2.3.0 to 2.3.2 hold the user out but report the reason `ERROR_EXCEPTION`. Up to 2.2.1, the evaluations of a held-out user stop updating for **every** flag while the group holds users out. |
+| [Flutter](/sdk/client-side/flutter) | 2.3.0 | 2.2.0 to 2.2.2 hold the user out but report the reason `DEFAULT` on Android devices and `ERROR_EXCEPTION` on iOS devices. 2.1.0 to 2.1.2 are built on the iOS SDK 2.2.0 or 2.2.1 and fail like it on iOS devices. |
 | OpenFeature providers | Not determined. A provider needs a release that is built on an SDK at or above its minimum. | Not determined. |
 
 The minimum versions of the Go and Node.js server SDKs apply to **local evaluation**, in which the SDK evaluates the flag itself. With **remote evaluation**, which is the default of both SDKs, Bucketeer evaluates the flag on the server and holds the user out there:
@@ -130,6 +131,9 @@ The minimum versions of the Go and Node.js server SDKs apply to **local evaluati
 
 :::caution Client SDKs
 
-For a client SDK, the minimum applies to every app build that is still in use, because an installed app cannot be upgraded from the server. Check the iOS versions in use before you start a group: an old iOS SDK is the one case where a holdout group breaks flags that are not its targets.
+For a client SDK, the minimum applies to every app build that is still in use, because an installed app cannot be upgraded from the server. Check the versions in use before you start a group:
+
+- An app build with an Android, iOS or Flutter SDK below its minimum version keeps reporting another reason. The result is not valid while such a build evaluates a target flag.
+- An iOS SDK up to 2.2.1 is the one case where a holdout group breaks flags that are not its targets.
 
 :::

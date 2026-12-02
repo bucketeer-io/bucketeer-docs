@@ -19,7 +19,7 @@ A holdout group holds a share of users back from new features across many featur
 
 - A holdout group belongs to one environment and holds out the users you choose, by percentage or by user segment.
 - You add **target flags** to the group. For each target flag you choose a **holdout variation**.
-- While the group is running, a held-out user gets the holdout variation of every target flag, whatever the targeting of the flag says and also while the flag is off. The SDK returns the reason `HOLDOUT` for that evaluation. The Android, iOS and Flutter SDKs are the exception: they hold the user out but return another reason ([What the measurement covers](/experimentation/holdout-groups/measurement-and-results#what-the-measurement-covers)).
+- While the group is running, a held-out user gets the holdout variation of every target flag, whatever the targeting of the flag says and also while the flag is off. The SDK returns the reason `HOLDOUT` for that evaluation, provided it is at or above its [minimum version](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
 - All other users, and all flags that are not target flags, are evaluated as usual.
 
 ## When to use a holdout group
@@ -39,7 +39,11 @@ To compare the variations of one flag, use an [experiment](/feature-flags/testin
 | Compared with | A comparison range of the same size | All other users who evaluate a target flag |
 | Result | Can be read like an experiment result | Observational |
 
-The assignment is chosen when the group is created and cannot be changed afterwards.
+:::info
+
+The assignment is chosen when the group is created and **cannot be changed** afterwards.
+
+:::
 
 :::caution Before you start
 

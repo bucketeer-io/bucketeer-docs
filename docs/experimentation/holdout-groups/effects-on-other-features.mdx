@@ -45,7 +45,7 @@ An [experiment](/feature-flags/testing-with-flags/experiments) on a target flag 
 
 :::caution
 
-The exclusion relies on the reason `HOLDOUT`. The Android, iOS and Flutter SDKs report another reason, so the held-out users of those SDKs are counted in the experiment, under the holdout variation. See [What the measurement covers](/experimentation/holdout-groups/measurement-and-results#what-the-measurement-covers).
+The exclusion relies on the reason `HOLDOUT`. An Android, iOS or Flutter SDK below its minimum version reports another reason, so the users it holds out are counted in the experiment, under the holdout variation. See [Minimum SDK versions](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
 
 :::
 
