@@ -427,6 +427,7 @@ public struct BKTEvaluationDetails<T: Equatable>: Equatable {
     case `default` = "DEFAULT"          // Evaluated using the default strategy
     case offVariation = "OFF_VARIATION" // Evaluated using the off variation
     case prerequisite = "PREREQUISITE"  // Evaluated using a prerequisite
+    case holdout = "HOLDOUT"            // The user is held out by a holdout group, which is evaluated before the flag's own targeting
 
     // Error evaluations: the default value was returned
     case errorNoEvaluations = "ERROR_NO_EVALUATIONS"                           // No evaluations were performed
@@ -453,6 +454,12 @@ public struct BKTEvaluationDetails<T: Equatable>: Equatable {
 :::info Error reasons
 
 The `error` reasons are available from `v2.3.0`. Earlier versions return `.client` when the feature flag is missing in the SDK's cache or its value cannot be converted to the requested type.
+
+:::
+
+:::info Holdout reason
+
+The variation details methods return `.holdout` from `v2.4.0`. See [Holdout groups](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
 
 :::
 
