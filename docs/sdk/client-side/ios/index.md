@@ -360,7 +360,7 @@ func objectVariation(featureId: String, defaultValue: BKTValue) -> BKTValue
 
 ### Getting evaluation details
 
-The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, the variable `reason` value will be `CLIENT`, which means the default value was returned.
+The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, or its value cannot be converted to the requested type, the SDK returns the default value, and the variable `reason` value will be `ERROR_FLAG_NOT_FOUND` or `ERROR_WRONG_TYPE`.
 
 This is useful if you use another A/B Test solution with Bucketeer and need to know the variation name, reason, and other information.
 
@@ -420,16 +420,28 @@ public struct BKTEvaluationDetails<T: Equatable>: Equatable {
   public let variationValue: T          // The value of the assigned variation
   public let reason: Reason             // The reason for the evaluation
 
-  public enum Reason: String, Codable, Hashable {
+  public enum Reason: String, Hashable {
+    // Successful evaluations
     case target = "TARGET"              // Evaluated using individual targeting
     case rule = "RULE"                  // Evaluated using a custom rule
     case `default` = "DEFAULT"          // Evaluated using the default strategy
-    case client = "CLIENT"              // The flag is missing in the cache. Default value returned
     case offVariation = "OFF_VARIATION" // Evaluated using the off variation
-    case prerequisite = "PREREQUISITE"  // Evaluated using a prerequisite targeting
+    case prerequisite = "PREREQUISITE"  // Evaluated using a prerequisite
+
+    // Error evaluations: the default value was returned
+    case errorNoEvaluations = "ERROR_NO_EVALUATIONS"                           // No evaluations were performed
+    case errorFlagNotFound = "ERROR_FLAG_NOT_FOUND"                            // The specified feature flag was not found
+    case errorWrongType = "ERROR_WRONG_TYPE"                                   // The variation type does not match the expected type
+    case errorUserIdNotSpecified = "ERROR_USER_ID_NOT_SPECIFIED"               // The user ID was not specified
+    case errorFeatureFlagIdNotSpecified = "ERROR_FEATURE_FLAG_ID_NOT_SPECIFIED" // The feature flag ID was not specified
+    case errorException = "ERROR_EXCEPTION"                                    // An unexpected error occurred during evaluation
+    case errorCacheNotFound = "ERROR_CACHE_NOT_FOUND"                          // The cache is not ready after SDK initialization
+
+    @available(*, deprecated, message: "Reason `client` has been deprecated; use one of the `error*` reason cases instead.")
+    case client = "CLIENT"
 
     public static func fromString(value: String) -> Reason {
-      return Reason(rawValue: value) ?? .client
+      return Reason(rawValue: value) ?? .errorException
     }
   }
 }
@@ -437,6 +449,12 @@ public struct BKTEvaluationDetails<T: Equatable>: Equatable {
 
   </TabItem>
 </Tabs>
+
+:::info Error reasons
+
+The `error` reasons are available from `v2.3.0`. Earlier versions return `.client` when the feature flag is missing in the SDK's cache or its value cannot be converted to the requested type.
+
+:::
 
 #### Usage
 

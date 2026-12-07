@@ -311,13 +311,13 @@ required BKTValue defaultValue })
 
 ### Getting evaluation details
 
-The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, the variable `reason` value will be `CLIENT`, which means the default value was returned.
+The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, or its value cannot be converted to the requested type, the SDK returns the default value, and the variable `reason` value will be `ERROR_FLAG_NOT_FOUND` or `ERROR_WRONG_TYPE`. If the call to the native SDK fails, the SDK returns the default value, and the `reason` value will be `CLIENT`.
 
 This is useful if you use another A/B Test solution with Bucketeer and need to know the variation name, reason, and other information.
 
 :::caution Deprecated
 
-The `evaluationDetails` is deprecated. Please use the following [interfaces](#interface).
+The `evaluationDetails` is deprecated. Please use the following [interfaces](#interfaces).
 
 :::
 
@@ -375,6 +375,14 @@ class BKTEvaluationDetails<T extends Object> {
 ```
   </TabItem>
 </Tabs>
+
+The `reason` is one of the values of the [Android](/sdk/client-side/android#object) and [iOS](/sdk/client-side/ios#object) SDKs, as text. For example: `TARGET`, `ERROR_FLAG_NOT_FOUND`.
+
+:::info Error reasons
+
+The `ERROR_` reasons are available from `v2.2.0`. Earlier versions return `CLIENT` when the feature flag is missing in the SDK's cache or its value cannot be converted to the requested type.
+
+:::
 
 #### Usage
 
