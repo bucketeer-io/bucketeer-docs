@@ -578,6 +578,8 @@ Real-time updates require the iOS SDK `v2.4.0` or later. If you self-host Bucket
 
 To enable it, set `enableStreaming` to `true` when configuring the client.
 
+Real-time updates also require a `featureTag`. Without one, the server refuses the real-time connection, and the SDK keeps polling instead.
+
 <Tabs>
 <TabItem value="swift" label="Swift">
 
