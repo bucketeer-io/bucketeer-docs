@@ -110,8 +110,7 @@ If the group did not start before its scheduled stop and stopping it failed, del
 
 This section is for the operator of a self-hosted Bucketeer.
 
-- **Required build.** Bucketeer v2.4.0 has neither the Holdout Groups pages of the dashboard nor the measurement of a group. Both were added after v2.4.0, so they need a build of Bucketeer that contains them.
-- **Showing the pages.** The dashboard shows the holdout groups, their navigation entry and their pages, only when `env.holdoutGroupsEnabled` of the `web` Helm chart is `true`. The default is `false`.
+- **Required version.** Holdout groups need Bucketeer v2.5.0 or later. From that version, the dashboard shows the Holdout Groups pages without any setting.
 - **Scheduled status changes.** The batch job `HoldoutGroupStatusUpdater` makes them (`holdout-group-status-updater` in `cronjob.jobs` of the `batch` Helm chart). Its default schedule is every 30 minutes, so a group starts or stops up to 30 minutes after its scheduled time. A failed change is tried again on the next run.
 - **Results.** The batch job `ExperimentCalculator` calculates them (`experiment-calculator` in `cronjob.jobs` of the `batch` Helm chart). Its default schedule is every 30 minutes.
 - **Internal errors.** For a failure with the reason "An internal error", the details are only in the log of the Bucketeer server.
