@@ -390,6 +390,7 @@ data class BKTEvaluationDetails<T>(
     DEFAULT, // Evaluated using the default strategy
     OFF_VARIATION, // Evaluated using the off variation
     PREREQUISITE, // Evaluated using a prerequisite
+    HOLDOUT, // The user is held out by a holdout group, which is evaluated before the flag's own targeting
 
     // Error evaluations: the default value was returned
     ERROR_NO_EVALUATIONS, // No evaluations were performed
@@ -414,6 +415,12 @@ data class BKTEvaluationDetails<T>(
 :::info Error reasons
 
 The `ERROR_` reasons are available from `v2.3.0`. Earlier versions return `CLIENT` when the feature flag is missing in the SDK's cache or its value cannot be converted to the requested type.
+
+:::
+
+:::info Holdout reason
+
+The variation details methods return `HOLDOUT` from `v2.4.0`. See [Holdout groups](/experimentation/holdout-groups/measurement-and-results#minimum-sdk-versions).
 
 :::
 
