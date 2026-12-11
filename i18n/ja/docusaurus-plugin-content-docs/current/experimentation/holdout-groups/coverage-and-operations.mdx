@@ -110,8 +110,7 @@ import CenteredImg from '@site/src/components/centered-img/CenteredImg';
 
 このセクションは、Bucketeerをセルフホストしている運用者向けです。
 
-- **必要なビルド。** Bucketeer v2.4.0には、ダッシュボードのホールドアウトグループのページも、グループの測定も含まれていません。どちらもv2.4.0より後に追加されたため、それらを含むBucketeerのビルドが必要です。
-- **ページの表示。** ダッシュボードにホールドアウトグループ（ナビゲーションの項目とそのページ）が表示されるのは、`web` のHelmチャートの `env.holdoutGroupsEnabled` が `true` の場合だけです。デフォルトは `false` です。
+- **必要なバージョン。** ホールドアウトグループには、Bucketeer v2.5.0以降が必要です。このバージョンからは、設定なしでダッシュボードにホールドアウトグループのページが表示されます。
 - **予定されたステータスの変更。** バッチジョブ `HoldoutGroupStatusUpdater` が行います（`batch` のHelmチャートの `cronjob.jobs` にある `holdout-group-status-updater`）。デフォルトのスケジュールは30分ごとのため、グループは予定の日時から最大30分後に開始または停止します。失敗した変更は、次の実行で再試行されます。
 - **結果。** バッチジョブ `ExperimentCalculator` が計算します（`batch` のHelmチャートの `cronjob.jobs` にある `experiment-calculator`）。デフォルトのスケジュールは30分ごとです。
 - **内部エラー。** 理由が「内部エラーです」の失敗の詳細は、Bucketeerサーバーのログにのみ記録されています。
