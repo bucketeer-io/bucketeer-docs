@@ -321,7 +321,7 @@ objectVariation(featureId: string, defaultValue: BKTValue):Promise<BKTValue>;
 
 ### Getting evaluation details
 
-The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, the variable `reason` value will be `CLIENT`, which means the default value was returned.
+The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, or its value cannot be converted to the requested type, the SDK returns the default value, and the variable `reason` value will be `ERROR_FLAG_NOT_FOUND` or `ERROR_WRONG_TYPE`.
 
 This is useful if you use another A/B Test solution with Bucketeer and need to know the variation name, reason, and other information.
 
@@ -378,17 +378,33 @@ export interface BKTEvaluationDetails<T extends BKTValue> {
   readonly variationName: string;   // The name of the assigned variation.
   readonly variationValue: T;       // The value of the assigned variation.
   readonly reason: 
+    // Successful evaluations
     | 'TARGET'        // Evaluated using individual targeting.
     | 'RULE'          // Evaluated using a custom rule.
     | 'DEFAULT'       // Evaluated using the default strategy.
-    | 'CLIENT'        // The flag is missing in the cache; the default value was returned.
     | 'OFF_VARIATION' // Evaluated using the off variation.
-    | 'PREREQUISITE'; // Evaluated using a prerequisite.
+    | 'PREREQUISITE'  // Evaluated using a prerequisite.
+    // Error evaluations: the default value was returned
+    | 'ERROR_NO_EVALUATIONS'                // No evaluations were performed.
+    | 'ERROR_FLAG_NOT_FOUND'                // The specified feature flag was not found.
+    | 'ERROR_WRONG_TYPE'                    // The variation type does not match the expected type.
+    | 'ERROR_USER_ID_NOT_SPECIFIED'         // The user ID was not specified.
+    | 'ERROR_FEATURE_FLAG_ID_NOT_SPECIFIED' // The feature flag ID was not specified.
+    | 'ERROR_EXCEPTION'                     // An unexpected error occurred during evaluation.
+    | 'ERROR_CACHE_NOT_FOUND'               // The cache is not ready after SDK initialization.
+    /** @deprecated Use the error reasons above instead. */
+    | 'CLIENT';
 }
 ```
 
   </TabItem>
 </Tabs>
+
+:::info Error reasons
+
+The `ERROR_` reasons are available from `v2.6.0`. Earlier versions return `CLIENT` when the feature flag is missing in the SDK's cache or its value cannot be converted to the requested type.
+
+:::
 
 #### Usage
 

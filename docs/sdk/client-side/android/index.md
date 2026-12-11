@@ -322,7 +322,7 @@ fun objectVariation(featureId: String, defaultValue: BKTValue): BKTValue
 
 ### Getting evaluation details
 
-The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, the variable `reason` value will be `CLIENT`, which means the default value was returned.
+The following methods will return the **evaluation details** for a specific feature flag. If the feature flag is missing in the SDK's cache, or its value cannot be converted to the requested type, the SDK returns the default value, and the variable `reason` value will be `ERROR_FLAG_NOT_FOUND` or `ERROR_WRONG_TYPE`.
 
 This is useful if you use another A/B Test solution with Bucketeer and need to know the variation name, reason, and other information.
 
@@ -384,12 +384,24 @@ data class BKTEvaluationDetails<T>(
   val reason: Reason,
 ) {
   enum class Reason {
-    TARGET, // Evaluated using an Individual targeting
-    RULE, // Evaluated using a custom Rule targeting
-    DEFAULT, // Evaluated using the Default Strategy
-    CLIENT, // The flag is missing in the cache. The default value was returned
-    OFF_VARIATION, // Evaluated using the Off Variation
-    PREREQUISITE, // Evaluated using a Prerequiste targeting
+    // Successful evaluations
+    TARGET, // Evaluated using individual targeting
+    RULE, // Evaluated using a custom rule
+    DEFAULT, // Evaluated using the default strategy
+    OFF_VARIATION, // Evaluated using the off variation
+    PREREQUISITE, // Evaluated using a prerequisite
+
+    // Error evaluations: the default value was returned
+    ERROR_NO_EVALUATIONS, // No evaluations were performed
+    ERROR_FLAG_NOT_FOUND, // The specified feature flag was not found
+    ERROR_WRONG_TYPE, // The variation type does not match the expected type
+    ERROR_USER_ID_NOT_SPECIFIED, // The user ID was not specified
+    ERROR_FEATURE_FLAG_ID_NOT_SPECIFIED, // The feature flag ID was not specified
+    ERROR_EXCEPTION, // An unexpected error occurred during evaluation
+    ERROR_CACHE_NOT_FOUND, // The cache is not ready after SDK initialization
+
+    @Deprecated("CLIENT is deprecated. Use error-prefixed reason types instead.")
+    CLIENT,
 
     ;
   }
@@ -398,6 +410,12 @@ data class BKTEvaluationDetails<T>(
 
 </TabItem>
 </Tabs>
+
+:::info Error reasons
+
+The `ERROR_` reasons are available from `v2.3.0`. Earlier versions return `CLIENT` when the feature flag is missing in the SDK's cache or its value cannot be converted to the requested type.
+
+:::
 
 #### Usage
 
