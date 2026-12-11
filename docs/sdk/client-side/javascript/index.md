@@ -437,6 +437,8 @@ Real-time updates require the JavaScript client SDK `v2.7.0` or later. If you se
 
 To enable it, set `enableStreaming` to `true` when configuring the client.
 
+Real-time updates also require a `featureTag`. Without one, the server refuses the real-time connection, and the SDK keeps polling instead.
+
 <Tabs>
 <TabItem value="js" label="JavaScript">
 
@@ -444,7 +446,7 @@ To enable it, set `enableStreaming` to `true` when configuring the client.
 const config = defineBKTConfig({
   apiKey: 'YOUR_API_KEY',
   apiEndpoint: 'YOUR_API_URL',
-  featureTag: 'YOUR_FEATURE_TAG', // Optional
+  featureTag: 'YOUR_FEATURE_TAG',
   appVersion: 'YOUR_APP_VERSION',
   enableStreaming: true,
 });
