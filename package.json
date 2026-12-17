@@ -53,6 +53,7 @@
     "**/docusaurus-lunr-search/minimatch": "3.1.4",
     "**/express/proxy-addr": "2.0.8",
     "**/serve-handler/minimatch": "3.1.4",
+    "**/webpack-dev-server/webpack-dev-middleware": "7.4.6",
     "node-forge": "^1.3.2"
   }
 }
