@@ -83,6 +83,7 @@
     "**/postcss-preset-env/browserslist": "4.28.7",
     "**/postcss-reduce-initial/browserslist": "4.28.7",
     "**/pretty-error/lodash": "4.18.0",
+    "**/react-router/path-to-regexp": "1.9.0",
     "**/renderkid/lodash": "4.18.0",
     "**/rtlcss/postcss": "8.5.18",
     "**/serve-handler/minimatch": "3.1.4",
