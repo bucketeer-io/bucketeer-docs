@@ -51,6 +51,7 @@
   "resolutions": {
     "**/@docusaurus/mdx-loader/image-size": "2.0.3",
     "**/docusaurus-lunr-search/minimatch": "3.1.4",
+    "**/execa/cross-spawn": "7.1.1",
     "**/express/proxy-addr": "2.0.8",
     "**/serve-handler/minimatch": "3.1.4",
     "**/webpack-dev-server/webpack-dev-middleware": "7.4.6",
