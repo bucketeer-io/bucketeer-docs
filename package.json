@@ -75,6 +75,7 @@
     "**/anymatch/picomatch": "2.3.2",
     "**/autoprefixer/browserslist": "4.28.7",
     "**/caniuse-api/browserslist": "4.28.7",
+    "**/cheerio/undici": "6.24.0",
     "**/chevrotain-allstar/lodash-es": "4.18.0",
     "**/chevrotain/lodash-es": "4.18.0",
     "**/core-js-compat/browserslist": "4.28.7",
