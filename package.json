@@ -74,6 +74,7 @@
     "**/rtlcss/postcss": "8.5.18",
     "**/serve-handler/minimatch": "3.1.4",
     "**/webpack-bundle-analyzer/ws": "7.5.14",
+    "**/webpack-dev-server/compression": "1.8.2",
     "**/webpack-dev-server/launch-editor": "2.14.2",
     "**/webpack-dev-server/webpack-dev-middleware": "7.4.6",
     "**/webpack-dev-server/ws": "8.23.0",
