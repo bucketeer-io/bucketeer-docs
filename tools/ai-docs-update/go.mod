@@ -5,7 +5,7 @@ go 1.26.12
 require (
 	github.com/adrg/frontmatter v0.2.0
 	github.com/openai/openai-go/v3 v3.24.0
-	golang.org/x/text v0.33.0
+	golang.org/x/text v0.41.0
 )
 
 require (
