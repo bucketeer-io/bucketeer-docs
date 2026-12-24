@@ -164,7 +164,7 @@ Fix the cause (targeting rules, split, SDK setup) before you act on the results.
 2. **Look at the primary goal:**
    - **Enough evidence**, with a high probability to be best and a low expected loss: roll out the variation.
    - **Collecting data**: Keep the iteration running, even if the probabilities already look high.
-   - **No status after enough time**: The variations perform about the same. Choose by other factors, such as maintenance cost.
+   - **No status**: No variation has been shown to be better than the baseline, and some may be worse. Make sure the iteration has collected enough data, then check **Improvement** and **Expected Loss** to spot variations that are worse. Without a proven improvement, the baseline is the safe choice.
 3. **Check the secondary goals.** Make sure the variation you choose doesn't hurt another metric.
 
 ### Roll out the winning variation
