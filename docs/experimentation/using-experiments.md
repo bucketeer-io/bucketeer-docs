@@ -7,80 +7,97 @@ tags: ['experiments', 'feature-flag', 'test', 'bayesian']
 
 import CenteredImg from '@site/src/components/centered-img/CenteredImg';
 
-After creating an experiment, it automatically becomes available on the dashboard **Experiments** tab. Experiments can have one of the following states:
+This page explains how to read the results of an experiment and decide what to roll out.
 
-- **Waiting**: The start date hasn't been reached yet. No data is being collected
-- **Running**: The experiment is actively collecting data about user behavior according to the defined goals
-- **Stopped**: The experiment has been manually stopped or reached its end date
+To open the results, click the name of the experiment on the **Experiments** page. You can do this at any time, whatever the status of the experiment.
 
-You can access experiment results at any time by clicking the **Result** button, regardless of the experiment's current status.
+## The experiment page
 
-<CenteredImg
-  imgURL="img/experimentation/experiments/experiment-list-running.png"
-  alt="List of experiments with different states"
-  wSize="650px"
-  borderWidth="1px"
-/>
+The page has three tabs:
 
-You can also check experiment results from the flag details page by selecting the **Experiment** tab.
-
-## Analyzing experiment results
-
-The experiment result page provides comprehensive data to help you make informed decisions:
-
-### Page Components
-
-1. **Experiment header**: Shows the current state (Waiting, Running, Stopped), the evaluation period, and the total number of users in the experiment
-2. **Traffic allocation check (SRM)**: A diagnostic banner that warns you if the observed traffic split doesn't match the configured split (see [Traffic allocation check](#traffic-allocation-check-srm))
-3. **Goal cards**: Each goal is shown as its own card. The **primary goal** is marked with a **Primary** badge and drives the decision; secondary goals are informational (see [Primary and secondary goals](#primary-and-secondary-goals))
-4. **Evaluation data table**: View user and event counts for each variation
-5. **Conversion data table**: Compare performance metrics across variations using Bayesian inference
-6. **Data visualization chart**: Track trends over time for any metric
-
-### Evaluation Metrics
+- **Results**: The results of the latest iteration.
+- **Iterations**: The iterations that have ended, with their results. See [View past iterations](#view-past-iterations).
+- **Settings**: The settings of the experiment, and the button that [stops the experiment](/feature-flags/testing-with-flags/experiment-iterations#stop-the-experiment).
 
 <CenteredImg
-  imgURL="img/experimentation/experiments/experiment-result-evaluation.png"
-  alt="Experiment evaluation metrics table"
-  borderWidth="1px"
-/>
-
-The evaluation table shows fundamental data for each variation:
-
-- **Evaluation user**: Number of unique users who received this variation from the server
-- **Goal total**: Total count of goal event occurrences, including multiple triggers by the same user
-- **Goal user**: Number of unique users who fired the goal event (counted once per user)
-- **Conversion rate**: Percentage of users who completed the goal (Goal user / Evaluation user)
-- **Value total**: Sum of all values assigned to goal events. Used when tracking metrics like revenue or time spent
-- **Value/User**: Average value per user (Value total / Goal user)
-
-### Conversion Rate Analysis
-
-The primary goal card shows a status banner that summarizes the experiment's outcome at a glance:
-
-- **Ready to roll out**: A variation has accumulated enough evidence that it's safe to stop the experiment and roll it out. The **Rollout variant** action becomes available.
-- **Collecting data**: The experiment hasn't reached a reliable stopping point yet. Keep it running.
-
-The banner is metric-aware: it reflects the metric you're currently viewing (Conversion Rate or Value/User). It is shown only on the **primary goal** — secondary goals display their results without a ship recommendation.
-
-<CenteredImg
-  imgURL="img/experimentation/experiments/experiment-result-converstion-rate.png"
-  alt="Experiment results showing confidence banner, conversion rate chart, and Bayesian analysis table"
+  imgURL="img/experimentation/experiments/experiment-result-conversion-rate.png"
+  alt="Results tab of a running experiment, with the status bar and the primary goal"
   wSize="750px"
   borderWidth="1px"
 />
 
-The conversion rate table uses Bayesian inference to help identify the best-performing variation:
+From top to bottom, the **Results** tab shows:
 
-- **Conversion Rate** or **Value/User**: The primary metric being analyzed
-- **Improvement**: The relative lift of this variation versus the baseline, calculated as `(variation − baseline) / baseline` and shown as a signed percentage (for example, `+12.5%`). It reflects the metric currently displayed and shows an em dash (`—`) when the baseline is zero
-- **Probability to Beat Baseline**: The estimated likelihood that this variation outperforms the baseline. We recommend a minimum of 95% confidence
-- **Probability to Be Best**: The probability that this variation is the top performer among all variations. We recommend a minimum of 95% confidence
-- **Expected Loss**: The average opportunity cost of choosing this variation if it's not actually the best. A lower expected loss means less risk of missing out on better performance
+1. **Status bar**: The current iteration, when it started, the flag version it runs on, and its total number of users. You also stop the iteration here, and start the next one. See [Run iterations](/feature-flags/testing-with-flags/experiment-iterations).
+2. **Who is counted**: The targeting rule and the flag the users come from.
+3. **Advanced diagnostics**: The check that users are split between the variations as configured. See [Traffic allocation check](#traffic-allocation-check-srm).
+4. **Goals**: One card for each goal, with a chart and a table. Click the arrow of a card to collapse it.
+
+The first results appear within a few minutes of the start of the iteration.
+
+## Results of each iteration
+
+Each iteration has its own results. An event is counted only when it happened during the iteration and on the flag version of the iteration. Iterations are never added together, because their users may have seen different versions of the flag.
+
+This means that:
+
+- **A new iteration starts from zero users.** The results of the earlier iterations stay on the **Iterations** tab.
+- **Events between two iterations are not counted.**
+- **Short iterations are less reliable.** If an iteration ends before there is enough evidence, its result is marked **Not enough evidence**. Don't use it to choose a variation.
+
+The **Results** tab always shows the latest iteration. After you stop an iteration, its results stay there until the next one starts.
+
+### View past iterations
+
+Open the **Iterations** tab of the experiment to see the iterations that have ended. For each one, the list shows when it started and ended, the flag version it ran on, the change that started it, and the number of users.
+
+<CenteredImg
+  imgURL="img/experimentation/experiments/iteration-list.png"
+  alt="Iterations tab listing two past iterations"
+  wSize="750px"
+  borderWidth="1px"
+/>
+
+Click an iteration to see its results, the targeting it ran with, and what changed from the iteration before it.
+
+<CenteredImg
+  imgURL="img/experimentation/experiments/iteration-details.png"
+  alt="Details of a past iteration with the changes from the previous one"
+  wSize="750px"
+  borderWidth="1px"
+/>
+
+The iteration that is running is not in this list. Its results are on the **Results** tab.
+
+## Read the results of a goal
+
+Each goal card has two tabs, **Conversion Rate** and **Evaluation**. On both, choose the metric of the chart from the list above it. Use the checkboxes in the table to show or hide a variation on the chart.
+
+### Status of the primary goal
+
+When a variation has more than a 95% chance to beat the baseline, the card of the primary goal shows a status and the variation's chance to beat the baseline:
+
+- **Collecting data**: There isn't enough evidence yet. Keep the iteration running.
+- **Enough evidence**: The result is reliable enough to make a decision.
+- **Not enough evidence**: The iteration ended before there was enough evidence. Don't use it to choose a variation.
+
+If no status is shown, no variation is clearly better than the baseline so far.
+
+The status is for the metric you are viewing, **Conversion Rate** or **Value / User**.
 
 :::info Safe to check anytime (peeking protection)
-A high *Probability to Beat Baseline* is a single-look snapshot. Repeatedly checking an experiment and stopping as soon as a threshold is crossed inflates false positives. The **Ready to roll out** status uses an always-valid (sequential) test, so it stays trustworthy no matter how often you look — `Collecting data` means "more data needed for a peek-proof verdict", not necessarily "no difference".
+A high *Probability To Beat Baseline* only describes the moment you look at it. If you check often and stop as soon as it passes 95%, you will sometimes pick a winner that isn't one. The **Enough evidence** status uses an always-valid (sequential) test, so you can trust it no matter how often you look. **Collecting data** means that more data is needed, not that there is no difference.
 :::
+
+### Conversion Rate tab
+
+This tab compares the variations using Bayesian inference:
+
+- **Conversion Rate** or **Value / User**: The metric you chose. Conversion rate is the percentage of users who completed the goal (Goal User / Evaluation User).
+- **Improvement**: How much better or worse the variation is than the baseline, calculated as `(variation − baseline) / baseline`. For example, `+12.5%`. It shows a dash (`—`) when the baseline is zero.
+- **Probability To Beat Baseline**: How likely the variation is to be better than the baseline.
+- **Probability To Be Best**: How likely the variation is to be the best of all the variations.
+- **Expected Loss**: How much you can expect to lose by choosing this variation if it isn't the best one. Lower is safer.
 
 :::info Understanding Expected Loss
 
@@ -99,45 +116,59 @@ The Bucketeer team recommends selecting a variation with:
 - **At least 95% Probability to Be Best**
 - **Low Expected Loss** (ideally below 1%)
 
-If no variation meets these criteria, continue running the experiment to collect more data.
+If no variation meets these criteria, keep the iteration running to collect more data.
 
 :::
 
-### Data Visualization
+### Evaluation tab
 
-The chart at the bottom allows you to visualize any metric over time. You can:
+This tab shows the numbers behind the results:
 
-- Select which metric to display (Conversion Rate, Goal Users, Value/User, etc.)
-- Toggle variations on/off to focus your analysis
-- Observe trends and patterns throughout the experiment duration
+<CenteredImg
+  imgURL="img/experimentation/experiments/experiment-result-evaluation.png"
+  alt="Evaluation tab with the number of users, goals and values of each variation"
+  wSize="750px"
+  borderWidth="1px"
+/>
+
+- **Evaluation User**: The number of unique users who got the variation.
+- **Goal Total**: The number of goal events, including repeated events from the same user.
+- **Goal User**: The number of unique users who sent the goal event.
+- **Value Total**: The sum of the values sent with the goal events, such as revenue or time spent.
+- **Value / User**: The average value per user who completed the goal (Value Total / Goal User).
 
 ### Primary and secondary goals
 
-When an experiment has multiple goals, only the **primary goal** drives the decision:
+When an experiment has more than one goal, only the **primary goal** decides it:
 
-- The primary goal's card carries a **Primary** badge and shows the "Ready to roll out" / "Collecting data" banner and the rollout action.
-- **Secondary goals** show the same charts and tables, but instead of a ship recommendation they display a note that the metric is informational. Use them to learn and to watch for side effects, not to decide.
+- The card of the primary goal has a **Primary** badge and shows the status.
+- The cards of **secondary goals** show the same charts and tables, with a note that they don't drive the decision. Use them to learn and to watch for side effects.
 
-Basing the decision on a single primary metric is what keeps results trustworthy when several metrics are tracked — see [Primary and secondary goals](/feature-flags/testing-with-flags/experiments#primary-and-secondary-goals) for why.
+See [Primary and secondary goals](/feature-flags/testing-with-flags/experiments#primary-and-secondary-goals) for why.
 
 ### Traffic allocation check (SRM)
 
-Bucketeer automatically checks whether the **observed** traffic split across variations matches the **intended** split. A large mismatch (called a Sample Ratio Mismatch, or SRM) usually signals a bucketing or configuration problem that can invalidate the results.
+Bucketeer checks that the users are split between the variations as you configured. A large difference, called a Sample Ratio Mismatch (SRM), usually means there is a problem in the setup that makes the results invalid.
 
-- **No banner**: The split looks healthy — nothing to do.
-- **Mismatch warning**: The observed counts differ significantly from the configured allocation. Treat the results with caution and inspect the per-variation breakdown to see which variations are affected.
-- **Check skipped note**: The check couldn't run (for example, the flag has no rollout split, or there aren't enough users yet). The reason is shown so you can tell why.
+- **Check passed**: Only the **Advanced diagnostics** row is shown. Open it to compare the observed and expected users of each variation.
+- **Mismatch detected**: A red banner warns that the results may be invalid. Click **View per-variation details** to see which variations are affected.
+- **Check not performed**: The reason is shown. For example, there aren't enough users yet.
 
 :::tip Investigate mismatches before trusting results
-If you see a traffic allocation mismatch, fix the underlying cause (targeting rules, rollout weights, SDK setup) before acting on the experiment's outcome.
+Fix the cause (targeting rules, split, SDK setup) before you act on the results.
 :::
 
-## Making Decisions
+## Make a decision
 
-Use Bayesian inference results to make data-driven decisions:
+1. **Check the traffic allocation first.** If there is a mismatch, fix it before you trust the results.
+2. **Look at the primary goal:**
+   - **Enough evidence**, with a high probability to be best and a low expected loss: roll out the variation.
+   - **Collecting data**: Keep the iteration running, even if the probabilities already look high.
+   - **No status after enough time**: The variations perform about the same. Choose by other factors, such as maintenance cost.
+3. **Check the secondary goals.** Make sure the variation you choose doesn't hurt another metric.
 
-1. **Clear winner**: If the **primary goal** shows "Ready to roll out" — a variation with a high probability to beat baseline and to be best, plus low expected loss — it's safe to stop and roll out
-2. **Needs more time**: If the primary goal still says "Collecting data", extend the experiment or wait for more data, even if the probabilities already look high
-3. **No significant difference**: If variations perform similarly, consider other factors (implementation complexity, maintenance cost)
-4. **Watch your guardrails**: Use secondary goals to ensure the winning variation doesn't negatively impact other metrics, but make the ship/no-ship call on the primary goal
-5. **Check traffic allocation**: If an SRM mismatch is flagged, resolve it before trusting any of the above
+### Roll out the winning variation
+
+Open the **Settings** tab, click **Stop Experiment**, and select **Serve one variation** with the variation you chose. See [Stop the experiment](/feature-flags/testing-with-flags/experiment-iterations#stop-the-experiment).
+
+To test another change instead, stop the iteration, edit the flag, and [start the next iteration](/feature-flags/testing-with-flags/experiment-iterations).

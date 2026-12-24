@@ -201,16 +201,22 @@ const sidebars = {
       defaultStyle: true,
     },
     {
+      type: 'doc',
+      id: 'experimentation/goals',
+      label: 'Goals',
+      className: 'sidebar-goals',
+    },
+    {
       type: 'category',
-      label: 'Testing with Flags',
+      label: 'Experiments',
       className: 'sidebar-testing-with-flags',
       link: {
         type: 'doc',
         id: 'experimentation/index',
       },
       items: [
-        'experimentation/goals',
         'experimentation/experiments',
+        'experimentation/iterations',
         'experimentation/using-experiments',
       ],
     },
