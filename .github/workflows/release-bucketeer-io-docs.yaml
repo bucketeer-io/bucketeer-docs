@@ -8,44 +8,59 @@ on:
     paths-ignore:
       - ".github/**"
 
+permissions: {}
+
 jobs:
-  release:
+  # The packages from npm only run here, in a job that cannot deploy.
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: echo "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: yarn-cache
         with:
-          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
-
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: yarn
       - name: Yarn install dependencies
-        run: |
-          yarn install
-
+        run: yarn install --frozen-lockfile
       - name: Yarn Build
-        run: |
-          yarn build
+        run: yarn build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build
+          path: build
+          if-no-files-found: error
+          retention-days: 1
 
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # to sign in to Google Cloud
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build
+          path: build
+      - name: Install the Firebase CLI
+        run: ./hack/install-firebase-cli.sh
+      # Signs in without a key, through Workload Identity Federation. It has to
+      # run after the checkout, which would delete its credentials file.
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
           service_account: ${{ secrets.FIREBASE_HOSTING_SA_MAIL_ADDRESS }}
           workload_identity_provider: ${{ secrets.FIREBASE_HOSTING_WORKLOAD_IDENTITY_PROVIDER }}
-          create_credentials_file: true
-
-      - name: Deploy to Firebase Hosting
-        run: |
-          npx firebase-tools@latest deploy --only hosting \
-            --project "${{ secrets.FIREBASE_HOSTING_PROJECT_ID }}" \
-            --non-interactive
+      - name: Release
+        env:
+          PROJECT_ID: ${{ secrets.FIREBASE_HOSTING_PROJECT_ID }}
+        run: firebase deploy --only hosting --project "$PROJECT_ID" --non-interactive
