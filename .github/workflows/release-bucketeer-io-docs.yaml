@@ -10,6 +10,12 @@ on:
 
 permissions: {}
 
+# One release at a time, so an older build cannot finish last and replace a
+# newer one. When several wait, only the newest runs.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   # The packages from npm only run here, in a job that cannot deploy.
   build:
