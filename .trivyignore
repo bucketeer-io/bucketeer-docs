@@ -1,0 +1,16 @@
+# Accepted exceptions for the Trivy job in .github/workflows/security-scan.yaml.
+# One ID per line, starting in the first column. Keep this file in sync with
+# osv-scanner.toml.
+
+# The domutils advisories are about denial of service (slow or crashing) on
+# untrusted HTML, XML or RSS input. This site only uses domutils while it is
+# built, through cheerio, css-select and htmlparser2, on its own pages and
+# config. It is not in the browser bundles. The fix is only in domutils 4.1.0,
+# and no cheerio release works with domutils 4 yet. Remove these entries once
+# one does and Docusaurus uses it.
+CVE-2026-145158
+CVE-2026-145164
+CVE-2026-145165
+CVE-2026-145166
+CVE-2026-145167
+CVE-2026-145168
