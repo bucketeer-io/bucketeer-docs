@@ -1,0 +1,65 @@
+# Accepted exceptions for OSV-Scanner, which runs in
+# .github/workflows/security-scan.yaml.
+#
+# Keep this file in sync with .trivyignore. An entry also covers every alias of
+# the listed ID (CVE and GHSA IDs for the same vulnerability).
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp" # CVE-2026-145158
+reason = """
+The domutils advisories are about denial of service (slow or crashing) on \
+untrusted HTML, XML or RSS input. This site only uses domutils while it is \
+built, through cheerio, css-select and htmlparser2, on its own pages and \
+config. It is not in the browser bundles. The fix is only in domutils 4.1.0, \
+and no cheerio release works with domutils 4 yet. Remove these entries once \
+one does and Docusaurus uses it."""
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr" # CVE-2026-145164
+reason = """
+The domutils advisories are about denial of service (slow or crashing) on \
+untrusted HTML, XML or RSS input. This site only uses domutils while it is \
+built, through cheerio, css-select and htmlparser2, on its own pages and \
+config. It is not in the browser bundles. The fix is only in domutils 4.1.0, \
+and no cheerio release works with domutils 4 yet. Remove these entries once \
+one does and Docusaurus uses it."""
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf" # CVE-2026-145165
+reason = """
+The domutils advisories are about denial of service (slow or crashing) on \
+untrusted HTML, XML or RSS input. This site only uses domutils while it is \
+built, through cheerio, css-select and htmlparser2, on its own pages and \
+config. It is not in the browser bundles. The fix is only in domutils 4.1.0, \
+and no cheerio release works with domutils 4 yet. Remove these entries once \
+one does and Docusaurus uses it."""
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj" # CVE-2026-145166
+reason = """
+The domutils advisories are about denial of service (slow or crashing) on \
+untrusted HTML, XML or RSS input. This site only uses domutils while it is \
+built, through cheerio, css-select and htmlparser2, on its own pages and \
+config. It is not in the browser bundles. The fix is only in domutils 4.1.0, \
+and no cheerio release works with domutils 4 yet. Remove these entries once \
+one does and Docusaurus uses it."""
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762" # CVE-2026-145167
+reason = """
+The domutils advisories are about denial of service (slow or crashing) on \
+untrusted HTML, XML or RSS input. This site only uses domutils while it is \
+built, through cheerio, css-select and htmlparser2, on its own pages and \
+config. It is not in the browser bundles. The fix is only in domutils 4.1.0, \
+and no cheerio release works with domutils 4 yet. Remove these entries once \
+one does and Docusaurus uses it."""
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w" # CVE-2026-145168
+reason = """
+The domutils advisories are about denial of service (slow or crashing) on \
+untrusted HTML, XML or RSS input. This site only uses domutils while it is \
+built, through cheerio, css-select and htmlparser2, on its own pages and \
+config. It is not in the browser bundles. The fix is only in domutils 4.1.0, \
+and no cheerio release works with domutils 4 yet. Remove these entries once \
+one does and Docusaurus uses it."""
