@@ -105,6 +105,7 @@ The following table lists all available options for running the Code References.
 | `--userAgent <string>` | (Internal) Identifies the platform where the scanner is running. |
 | `-v, --version` | Displays the version of `bucketeer-find-code-refs`. |
 
+Note: The server flags `--mysql-user`, `--mysql-pass`, `--mysql-host`, `--mysql-port`, `--mysql-db-name` (and optionally `--mysql-db-open-conns`) are optional when `--storage-type=postgres` is used. MySQL remains the default storage type; when `--storage-type=mysql` the server requires `--mysql-user`, `--mysql-host`, `--mysql-port`, and `--mysql-db-name` and will fail with the error “mysql-user, mysql-host, mysql-port, and mysql-db-name are required when storage-type=mysql”. When `--storage-type=postgres` and any of those MySQL flags are missing, the server starts without connecting to MySQL.
 
 ## Environment variables and YAML for configuration
 
@@ -228,7 +229,7 @@ bucketeer-find-code-refs \
 
 ### Using environment variables with multiple API keys
 
-This approach stores multiple API keys in an environment variable (`BUCKETEER_APIKEY`) instead of specifying them explicitly in the command line. This enhances security and simplifies repeated executions by avoiding the need to pass API keys explicitly in the command.  
+This approach stores multiple API keys in an environment variable (`BUCKETEER_APIKEY`) instead of specifying them explicitly in the command line. This enhances security and simplifies repeated executions by avoiding the need to pass API keys explicitly in the command.  
 
 ```sh
 export BUCKETEER_APIKEY="key1,key2,key3"
