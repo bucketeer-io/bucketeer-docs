@@ -8,9 +8,9 @@ tags: ['goals']
 
 import CenteredImg from '@site/src/components/centered-img/CenteredImg';
 
-Goals in Bucketeer are used to measure user behaviors and track the user journey within experiments. By defining goals, you can measure how your feature flags influence specific user actions, such as clicking a button, completing a purchase, or reaching a page.
+Goals in Bucketeer are used to measure user behaviors and track the user journey. By defining goals, you can measure how your feature flags influence specific user actions, such as clicking a button, completing a purchase, or reaching a page.
 
-Goals are essential for both creating and evaluating experiments.
+[Experiments](/feature-flags/testing-with-flags) and [holdout groups](/experimentation/holdout-groups) both use goals to measure their results, and the same goal can be used in both. Create your goals before you create an experiment or a holdout group.
 
 ## Create a goal
 
