@@ -47,6 +47,10 @@ on:
 jobs:
   create-and-merge-pr:
     runs-on: ubuntu-latest
+    # The release bot key is only readable from main.
+    environment:
+      name: release-bot
+      deployment: false
     steps:
       - uses: actions/checkout@v7
 
