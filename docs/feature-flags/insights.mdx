@@ -102,6 +102,6 @@ The percentage of requests that failed with an internal error. Use this chart to
 
 :::tip Investigating a specific flag
 
-Insights reports usage across your project and environment. To check which variation a specific end user receives, use the [Debugger](/feature-flags/debugger). To review how a flag has been evaluated over time, check the flag's [Evaluations](/feature-flags/creating-feature-flags/evaluations) tab.
+Insights reports usage across your project and environment. The usage data relies on the feature's `last_used_at` field, and the older `last_used_info` fields are deprecated. To check which variation a specific end user receives, use the [Debugger](/feature-flags/debugger). To review how a flag has been evaluated over time, check the flag's [Evaluations](/feature-flags/creating-feature-flags/evaluations) tab.
 
 :::
