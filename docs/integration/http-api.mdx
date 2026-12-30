@@ -32,3 +32,5 @@ authorization: <your-api-key>
 ## API specification
 
 API reference is available [here](/api). The `GetFeatureFlags` endpoint may include `ForceUpdate=true` when the diff filter would otherwise return no features, prompting the SDK to fetch the full payload and recover from a stale state. This ensures the SDK stays consistent even during rapid flag updates.
+
+System‐admin members can permanently delete data for organizations and environments using the `DeleteOrganizationData` and `DeleteEnvironmentData` HTTP endpoints. Both accept a list of IDs (`organization_ids` or `environment_ids`), a `dry_run` flag to return a deletion summary without removing data, and a `force` flag to bypass checks for running feature flags. The response provides per‐ID counts of deleted entities such as features, experiments, goals, segments, tags, pushes, subscriptions, API keys, and for organizations also environments, projects, accounts, and teams. These operations are only available when the server flag `--data-deletion-enabled` is set to true; otherwise the API returns a `FailedPrecondition` error.
