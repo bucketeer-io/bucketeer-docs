@@ -148,3 +148,5 @@ Flag reuse is necessary because you can't control when users update their applic
 :::tip Best practice
 While permanent flags are sometimes necessary, aim to keep most flags temporary. Regularly audit permanent flags to ensure they're still needed and properly documented.
 :::
+
+Updates that do not modify any fields of a Project or Organization succeed without returning a NotFound error. This allows callers to safely retry ConvertTrialProject or ConvertTrialOrganization within the same second, as the operation simply reports success without additional handling.
