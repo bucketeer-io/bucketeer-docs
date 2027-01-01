@@ -136,7 +136,7 @@
     "**/webpack-dev-server/http-proxy-middleware": "2.0.12",
     "**/webpack-dev-server/launch-editor": "2.14.2",
     "**/webpack-dev-server/webpack-dev-middleware": "7.4.6",
-    "**/webpack-dev-server/ws": "8.23.0",
+    "**/webpack-dev-server/ws": "8.23.4",
     "**/webpack/browserslist": "4.28.7",
     "node-forge": "1.5.0"
   }
